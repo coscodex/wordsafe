@@ -34,6 +34,12 @@ def _page_label(blocks: list[DocumentBlock], width: float, height: float):
         match = PAGE_LABEL.fullmatch(text)
         if not match:
             continue
+        label = match.group(1)
+        # Reject words made of Roman-numeral letters ("civil", "did", "mix").
+        if not label.isdigit() and not (
+            ROMAN.fullmatch(label) and set(label.lower()) <= set("ivxl")
+        ):
+            continue
         x0, y0, x1, y1 = block.bbox
         top = y1 <= height * 0.14
         bottom = y0 >= height * 0.86
@@ -299,7 +305,10 @@ def extract_docx(path: Path) -> Document:
         raise ValueError("This Word document contains no extractable text.")
     try:
         pages = _render_docx(path)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+    except subprocess.TimeoutExpired:
+        pages = []
+        warning = "Page-based checks are unavailable because LibreOffice took too long to render."
+    except (OSError, RuntimeError) as exc:
         if "not installed" not in str(exc):
             raise
         pages = []
