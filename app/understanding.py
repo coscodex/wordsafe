@@ -14,7 +14,7 @@ from app.models import (
     TocEntry,
 )
 
-NUMBERED = re.compile(r"^\s*(\d+(?:\.\d+)*)(?:\.)?\s*(.*?)\s*$")
+NUMBERED = re.compile(r"^\s*(\d+(?:\.\d+)*)(?:\.(?!\d)\s*|\s+|$|(?<=\.\d)(?=[^\W\d_])|(?<=\.\d\d)(?=[^\W\d_]))(.*?)\s*$")
 CAPTION = re.compile(
     r"^\s*(figure|fig\.?|table)\s*(\d+(?:\.\d+)*)(?:\.)?\s*[:.\-–—]?\s*(.*?)\s*$",
     re.I,
@@ -26,7 +26,7 @@ LIST_LABEL = re.compile(
 PAGE_LABEL = re.compile(r"^(?:page\s+)?(\d{1,4}|[ivxlcdm]{1,8})$", re.I)
 NUMERIC_CITATION = re.compile(r"\[((?:\d+)(?:\s*[,;–—-]\s*\d+)*)\]")
 REFERENCE_ENTRY = re.compile(
-    r"^\s*(?:\[(\d+)\]|((?!(?:18|19|20)\d{2}\b)\d+)[.)])\s*(.*?)\s*$"
+    r"^\s*(?:\[(\d+)\]|((?!(?:18|19|20)\d{2}\b)\d+)[.)](?=\s|$))\s*(.*?)\s*$"
 )
 CHAPTER_HEADING = re.compile(r"^\s*chapter\s+(\d+)(?:[.:]\s*|\s+)?(.*?)\s*$", re.I)
 APPENDIX_HEADING = re.compile(
@@ -196,6 +196,17 @@ def _section_marker(block, current_kind: str, median_font_size: float) -> tuple[
     if number and len(number.split(".")) == 1 and title in {
         "introduction", "background", "problem formulation"
     }:
+        return "body", text
+    # Unnumbered body start: needs a heading style or clearly larger type,
+    # so that bold contents rows do not end the contents section.
+    if title in {"introduction", "background", "problem formulation"} and (
+        _heading_level_from_style(block.style) is not None
+        or bool(
+            block.font_size is not None
+            and median_font_size > 0
+            and block.font_size >= median_font_size * 1.12
+        )
+    ) and _parse_tabbed_entry(block.text) is None:
         return "body", text
     return None
 
