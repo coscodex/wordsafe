@@ -234,7 +234,7 @@ def _render_docx(path: Path) -> list[Page]:
 def _extract_docx_blocks(docx) -> tuple[list[DocumentBlock], list[Paragraph]]:
     blocks: list[DocumentBlock] = []
     paragraphs: list[Paragraph] = []
-    seen_cells: set[int] = set()
+    seen_cells: set = set()
 
     def walk_container(xml_container, parent, path: str) -> None:
         for child_index, child in enumerate(xml_container):
@@ -269,15 +269,20 @@ def _extract_docx_blocks(docx) -> tuple[list[DocumentBlock], list[Paragraph]]:
                 table = DocxTable(child, parent)
                 for row_index, row in enumerate(table.rows):
                     for cell_index, cell in enumerate(row.cells):
-                        identity = id(cell._tc)
-                        if identity in seen_cells:
+                        # Keep the element itself: id() values are reused once
+                        # temporary objects are freed, which dropped cells.
+                        if cell._tc in seen_cells:
                             continue
-                        seen_cells.add(identity)
+                        seen_cells.add(cell._tc)
                         walk_container(
                             cell._tc,
                             cell,
                             f"{child_path}/r{row_index}/c{cell_index}",
                         )
+            elif child.tag == qn("w:sdt"):
+                content = child.find(qn("w:sdtContent"))
+                if content is not None:
+                    walk_container(content, parent, f"{child_path}/content")
 
     walk_container(docx._body._element, docx._body, "word/document.xml")
     return blocks, paragraphs
