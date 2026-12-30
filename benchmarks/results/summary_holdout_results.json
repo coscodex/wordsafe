@@ -1,0 +1,605 @@
+{
+  "aggregate": {
+    "documents": 8,
+    "integrity_failures": 0,
+    "macro": {
+      "checks_with_defined_metrics": 0,
+      "f1": null,
+      "precision": null,
+      "recall": null
+    },
+    "median_total_seconds": 0.023243,
+    "micro": {
+      "f1": null,
+      "fn": 0,
+      "fp": 0,
+      "precision": null,
+      "recall": null,
+      "tp": 0
+    },
+    "per_check": {
+      "C1": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 6,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 6
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C2": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 4,
+            "unavailable": 2
+          },
+          "fraction": 0.6666666666666666,
+          "fully_evaluated_documents": 4
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C3": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 4,
+            "unavailable": 2
+          },
+          "fraction": 0.6666666666666666,
+          "fully_evaluated_documents": 4
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C4": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 6,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 6
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C5": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 6,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 6
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C6": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 6,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 6
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C7": {
+        "coverage": {
+          "applicable_documents": 6,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 6,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 6
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "C8": {
+        "coverage": {
+          "applicable_documents": 2,
+          "execution_status_counts": {
+            "failed": 0,
+            "findings": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "passed": 2,
+            "unavailable": 0
+          },
+          "fraction": 1.0,
+          "fully_evaluated_documents": 2
+        },
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      }
+    }
+  },
+  "benchmark_kind": "synthetic_only",
+  "documents": [
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "status": "not_applicable"
+        }
+      },
+      "document_id": "project-05",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.023243
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "status": "not_applicable"
+        }
+      },
+      "document_id": "ieee-like-04",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.016552
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "status": "not_applicable"
+        }
+      },
+      "document_id": "research-04",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.016603
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "Printed page numbers could not be extracted.",
+          "status": "unavailable"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "No printed page numbers could be extracted.",
+          "status": "unavailable"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        }
+      },
+      "document_id": "thesis-03",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 10.495605
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "Printed page numbers could not be extracted.",
+          "status": "unavailable"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "No printed page numbers could be extracted.",
+          "status": "unavailable"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        }
+      },
+      "document_id": "docx-04",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 7.523099
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "",
+          "status": "passed"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "status": "not_applicable"
+        }
+      },
+      "document_id": "adversarial-04",
+      "extraction_error": null,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.045584
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "status": "unavailable"
+        }
+      },
+      "document_id": "adversarial-05",
+      "extraction_error": "This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.002995
+    },
+    {
+      "checks": {
+        "C1": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C2": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C3": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C4": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C5": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C6": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C7": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        },
+        "C8": {
+          "issues": 0,
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "status": "unavailable"
+        }
+      },
+      "document_id": "adversarial-06",
+      "extraction_error": "This file is not a valid DOCX package.",
+      "false_negatives": 0,
+      "false_positives": 0,
+      "integrity_unchanged": true,
+      "matches": 0,
+      "total_seconds": 0.000412
+    }
+  ],
+  "holdout_frozen": true,
+  "result_file": "benchmarks/results/holdout_results.json",
+  "split": "holdout"
+}

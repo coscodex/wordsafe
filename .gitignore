@@ -1,0 +1,21 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+uploads/
+sessions/
+*.log
+
+# Private local handover and regression source document
+/WordSafe_MASTER_CONTEXT.md
+/TrustaAI-1.pdf

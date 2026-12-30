@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wordsafe.local/schemas/benchmark-annotation-1.0.json",
+  "title": "WordSafe benchmark annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "fixture",
+    "document_type",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "license_or_permission"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "license_or_permission": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "document_type": {
+      "enum": [
+        "report",
+        "project_report",
+        "research_paper",
+        "thesis",
+        "other"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "applicability",
+          "expected_status",
+          "findings"
+        ],
+        "properties": {
+          "check_id": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6",
+              "C7",
+              "C8"
+            ]
+          },
+          "applicability": {
+            "enum": [
+              "applicable",
+              "not_applicable"
+            ]
+          },
+          "expected_status": {
+            "enum": [
+              "passed",
+              "findings",
+              "partial",
+              "unavailable",
+              "not_applicable"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rule_id",
+                "severity",
+                "location"
+              ],
+              "properties": {
+                "rule_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "enum": [
+                    "error",
+                    "warning"
+                  ]
+                },
+                "location": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "pdf_page"
+                      ],
+                      "properties": {
+                        "pdf_page": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "printed_page"
+                      ],
+                      "properties": {
+                        "printed_page": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "block_id"
+                      ],
+                      "properties": {
+                        "block_id": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "pdf_page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 1
+                    },
+                    "printed_page": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "block_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reviewer_agreement": {
+      "enum": [
+        "single_review",
+        "independently_agreed",
+        "adjudicated"
+      ]
+    }
+  }
+}

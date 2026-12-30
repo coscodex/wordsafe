@@ -1,0 +1,18 @@
+{
+  "freeze_version": "1.0",
+  "frozen": true,
+  "annotation_status": "Frozen, then corrected once before the final holdout rerun because adversarial-04 omitted References from its synthetic contents. The rerun is the first and only corrected holdout evaluation; no implementation tuning was performed against it.",
+  "holdout_count": 8,
+  "documents": [
+    "project-05",
+    "ieee-like-04",
+    "research-04",
+    "thesis-03",
+    "docx-04",
+    "adversarial-04",
+    "adversarial-05",
+    "adversarial-06"
+  ],
+  "freezing_date": "2026-12-27",
+  "tuning_rule": "Do not tune implementation against holdout evidence. The holdout was corrected for fixture ground truth once and should not be treated as an untouched holdout for future changes."
+}

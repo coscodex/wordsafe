@@ -1,0 +1,92 @@
+{
+  "annotation_source": "fixture_generator_spec",
+  "annotation_status": "synthetic_injected",
+  "annotation_version": "1.0",
+  "checks": [
+    {
+      "applicability": "applicable",
+      "check_id": "C1",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C2",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C3",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C4",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C5",
+      "expected_status": "findings",
+      "findings": [
+        {
+          "annotation_confidence": "high",
+          "check_id": "C5",
+          "description": "The recognized heading sequence identifies a skipped number.",
+          "evidence_quote": "4 Results",
+          "expected_behavior": "The recognized heading sequence identifies a skipped number.",
+          "finding_id": "ieee-like-03-c5-skipped_heading_number",
+          "human_confirmation_required": false,
+          "location": {
+            "block_id": null,
+            "pdf_page": 4,
+            "printed_page": "3"
+          },
+          "machine_confidence": "high",
+          "observed_status": "confirmed",
+          "rule_id": "c5.skipped_heading_number",
+          "severity": "error"
+        }
+      ],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C6",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C7",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "not_applicable",
+      "check_id": "C8",
+      "expected_status": "not_applicable",
+      "findings": [],
+      "scoreable": false
+    }
+  ],
+  "document_id": "ieee-like-03",
+  "expected_outcome": "audit_available",
+  "human_reviewed": false,
+  "split": "development",
+  "valid_structures": [
+    "The front-matter Roman-to-Arabic transition is intentional.",
+    "Numeric lists and decimal prose are not headings.",
+    "Figure 1 has a matching caption and body reference.",
+    "Citation [1] has a matching numbered bibliography entry."
+  ]
+}

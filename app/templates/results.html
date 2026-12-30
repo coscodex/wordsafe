@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>Audit results · WordSafe</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="WordSafe home">
+        <span class="brand-mark">W</span>
+        <span><span class="brand-name">WordSafe</span><span class="brand-caption">ACADEMIC REPORT AUDITOR</span></span>
+      </a>
+      <p class="nav-label">This audit</p>
+      <nav class="nav-list" aria-label="Audit navigation">
+        <a class="nav-link active" href="#overview" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z"/></svg>
+          Overview
+        </a>
+        <a class="nav-link" href="#findings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h8"/><circle cx="3" cy="6" r=".5" fill="currentColor"/><circle cx="3" cy="12" r=".5" fill="currentColor"/><circle cx="3" cy="18" r=".5" fill="currentColor"/></svg>
+          Findings <span class="check-state">{{ issues|length }}</span>
+        </a>
+        {% if structure %}
+          <a class="nav-link" href="#structure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+            DOCX structure
+          </a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="privacy-card">
+        <span class="privacy-icon" aria-hidden="true">◈</span>
+        <p class="privacy-title">Read-only by design</p>
+        <p class="privacy-copy">This audit has not changed your file. Download the original whenever you need it.</p>
+      </section>
+      <div class="sidebar-foot">Your report. Your control.</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumbs"><a href="/">Workspace</a><span aria-hidden="true">/</span><strong>Audit results</strong></div>
+        <div class="topbar-note"><span class="status-dot"></span> Temporary session · Read only</div>
+      </header>
+
+      <div class="page-content">
+        <section class="document-heading" id="overview">
+          <div class="page-heading">
+            <p class="eyebrow">Document review</p>
+            <h1>Audit overview</h1>
+            <div class="file-meta">
+              <span class="file-chip">{% if filename.lower().endswith('.pdf') %}PDF{% else %}DOCX{% endif %}</span>
+              <span>{{ filename }}</span><span aria-hidden="true">·</span>
+              <span>{{ document_type }}</span><span aria-hidden="true">·</span>
+              <span>{% if page_count %}{{ page_count }} pages{% else %}page count unavailable{% endif %}</span>
+            </div>
+          </div>
+          <div class="document-actions">
+            <span class="read-only-chip"><span class="status-dot"></span> Original unchanged</span>
+            <a class="quiet-button" href="/download/{{ session_id }}?format=original" aria-label="Download the unchanged original document">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+              Original
+            </a>
+          </div>
+        </section>
+
+        <div class="results-layout">
+          <section class="results-main">
+            <section class="card summary-card">
+              <div class="summary-head">
+                <div>
+                  <h2>Review summary</h2>
+                  <p>{{ check_count }} applicable checks evaluated for this file.</p>
+                </div>
+                {% if issues %}
+                  <span class="status-pill"><span aria-hidden="true">●</span> Review recommended</span>
+                {% elif review_incomplete %}
+                  <span class="status-pill"><span aria-hidden="true">●</span> Coverage incomplete</span>
+                {% else %}
+                  <span class="status-pill clean"><span aria-hidden="true">●</span> No findings</span>
+                {% endif %}
+              </div>
+              <div class="metric-grid">
+                <div class="metric"><span class="metric-value">{{ issues|length }}</span><span class="metric-label">Findings</span></div>
+                <div class="metric"><span class="metric-value">{{ error_count }}</span><span class="metric-label">Needs attention</span></div>
+                <div class="metric"><span class="metric-value">{{ warning_count }}</span><span class="metric-label">Review notes</span></div>
+              </div>
+            </section>
+
+            <section class="card panel" id="findings">
+              <div class="panel-heading">
+                <h2>Findings</h2>
+                <span>{{ issues|length }} total</span>
+              </div>
+              {% if issues %}
+                <div class="finding-list">
+                  {% for check in check_summary %}
+                    {% if check.issue_count %}
+                      <section id="check-{{ check.id }}">
+                        <div class="panel-heading"><h2>{{ check.label }}</h2><span>{{ check.issue_count }} finding{% if check.issue_count != 1 %}s{% endif %}{% if check.group_count %} · {{ check.group_count }} recurring group{% if check.group_count != 1 %}s{% endif %}{% endif %}</span></div>
+                        {% for group in check.groups %}
+                          {% if group.issues|length > 1 %}
+                            <div class="finding-group-heading" id="group-{{ group.group_id }}">
+                              <strong>{{ group.label }}</strong>
+                              <span>{{ group.issues|length }} evidence locations</span>
+                            </div>
+                          {% endif %}
+                          {% for issue in group.issues %}
+                          <article class="finding {{ issue.severity }}" id="finding-{{ issue.issue_id }}">
+                            <div class="finding-top">
+                              <span class="finding-label">{{ issue.check_id }} · {{ check.label }} · {{ issue.issue_id }}</span>
+                              {% if issue.status == "potential" %}<span class="finding-status">Potential</span>{% endif %}
+                              <span class="finding-severity">{{ issue.severity }} · {{ issue.confidence }} confidence</span>
+                            </div>
+                            <h3>{{ issue.message }}</h3>
+                            <p class="finding-evidence"><strong>Evidence</strong> · {{ issue.evidence }}</p>
+                            {% if issue.expected or issue.observed %}
+                              <p class="finding-expectation">
+                                {% if issue.expected %}<strong>Expected:</strong> {{ issue.expected }}{% endif %}
+                                {% if issue.observed %}{% if issue.expected %} · {% endif %}<strong>Observed:</strong> {{ issue.observed }}{% endif %}
+                              </p>
+                            {% endif %}
+                            {% if issue.pdf_page or issue.printed_page %}
+                              <p class="finding-location">
+                                {% if issue.pdf_page %}PDF page {{ issue.pdf_page }}{% endif %}
+                                {% if issue.printed_page %}{% if issue.pdf_page %} · {% endif %}Printed page {{ issue.printed_page }}{% endif %}
+                              </p>
+                            {% endif %}
+                            {% if issue.block_id %}
+                              <p class="finding-location"><strong>Source anchor</strong> · <code>{{ issue.block_id }}</code></p>
+                            {% endif %}
+                          </article>
+                          {% endfor %}
+                        {% endfor %}
+                      </section>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="empty-state">
+                  {% if review_incomplete %}
+                    <strong>Some checks could not be completed.</strong>
+                    <p>See check coverage for partial or unavailable results; an empty findings list does not mean those checks passed.</p>
+                  {% else %}
+                    <strong>No issues found in the checks we could run.</strong>
+                    <p>This is not a guarantee of correctness. Review the document before submitting or sharing it.</p>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </section>
+            {% for warning in warnings %}
+              <div class="inline-notice">{{ warning }}</div>
+            {% endfor %}
+          </section>
+
+          <aside class="results-rail">
+            <section class="card panel" id="checks">
+              <div class="panel-heading"><h2>Check coverage</h2><span>{{ check_summary|length }} checks</span></div>
+              <div class="check-list">
+                {% for check in check_summary %}
+                  <div class="check-row">
+                    <span class="check-code">{{ check.id }}</span>
+                    <span class="check-name">{{ check.label }}{% if check.scope %}<small>{{ check.scope }}</small>{% endif %}{% if check.reason %}<small>{{ check.reason }}</small>{% endif %}</span>
+                    <span class="check-state {{ check.status }}">
+                      {% if check.status == "passed" %}Passed in scope
+                      {% elif check.status == "findings" %}{{ check.issue_count }} to review
+                      {% elif check.status == "partial" %}Partial
+                      {% elif check.status == "unavailable" %}Unavailable
+                      {% elif check.status == "not_applicable" %}N/A
+                      {% else %}Failed{% endif %}
+                    </span>
+                  </div>
+                {% endfor %}
+              </div>
+            </section>
+
+            {% if structure %}
+              <section class="card panel" id="structure">
+                <div class="panel-heading"><h2>Structure snapshot</h2><span>DOCX</span></div>
+                <div class="metric-grid" style="grid-template-columns:1fr 1fr;margin-top:0">
+                  <div class="metric"><span class="metric-value">{{ structure.toc_fields }}</span><span class="metric-label">TOC fields</span></div>
+                  <div class="metric"><span class="metric-value">{{ structure.page_fields }}</span><span class="metric-label">Page fields</span></div>
+                  <div class="metric"><span class="metric-value">{{ structure.reference_fields }}</span><span class="metric-label">Reference fields</span></div>
+                  <div class="metric"><span class="metric-value">{{ structure.sequence_fields }}</span><span class="metric-label">Sequence fields</span></div>
+                </div>
+                <details class="structure-details">
+                  <summary>More document internals</summary>
+                  <ul>
+                    <li>{{ structure.total_page_fields }} total-page field(s)</li>
+                    <li>{{ structure.style_count }} paragraph styles</li>
+                    <li>{{ structure.numbering_definition_count }} numbering definitions</li>
+                    <li>Update fields on open:
+                      {% if structure.update_fields_on_open is sameas true %}enabled
+                      {% elif structure.update_fields_on_open is sameas false %}disabled
+                      {% else %}not configured{% endif %}
+                    </li>
+                  </ul>
+                </details>
+                {% if structure.sections %}
+                  <div class="section-list">
+                    {% for section in structure.sections %}
+                      <div class="section-row">
+                        <strong>Section {{ section.index }}</strong>
+                        {{ section.page_number_format or "Default page format" }}
+                        {% if section.page_number_start %} · starts at {{ section.page_number_start }}{% endif %}
+                        <br>{{ section.header_parts|length }} explicit header reference(s) · {{ section.footer_parts|length }} explicit footer reference(s)
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </section>
+            {% endif %}
+
+            <div class="inline-notice">Findings are suggestions, not edits. WordSafe never changes this upload; use the download button to retrieve the original.</div>
+            <p class="disclaimer">A clean result only means no problems were found by the checks available for this file. Unusual templates may cause false alarms or missed findings.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

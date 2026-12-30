@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>New audit · WordSafe</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="WordSafe home">
+        <span class="brand-mark">W</span>
+        <span><span class="brand-name">WordSafe</span><span class="brand-caption">ACADEMIC REPORT AUDITOR</span></span>
+      </a>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="/" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h7v7H4zM14 4h6v4h-6zM14 11h6v9h-6zM4 14h7v6H4z"/></svg>
+          New audit
+        </a>
+        <a class="nav-link" href="#checks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12M3.5 5h.01M3.5 12h.01M3.5 19h.01"/></svg>
+          What we check
+        </a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="privacy-card">
+        <span class="privacy-icon" aria-hidden="true">◈</span>
+        <p class="privacy-title">Your document stays yours</p>
+        <p class="privacy-copy">Audits are read-only. We keep a temporary copy for this session and never rewrite your upload.</p>
+      </section>
+      <div class="sidebar-foot">A clearer final check for every report.</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumbs"><span>Workspace</span><span aria-hidden="true">/</span><strong>New audit</strong></div>
+        <div class="topbar-note"><span class="status-dot"></span> Private, read-only review</div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <p class="eyebrow">Document quality, with clarity</p>
+          <h1>Make the final review<br>feel less like guesswork.</h1>
+          <p class="subheading">Check the structure behind your report—contents, page numbering, headings, figures, citations, and Word fields—before you submit or share it.</p>
+        </section>
+
+        <div class="upload-layout">
+          <section class="card upload-card">
+            <h2 class="section-title">Start a document audit</h2>
+            <p class="section-copy">Choose a report to inspect. Your original file will remain unchanged.</p>
+            <form id="audit-form" action="/audit" method="post" enctype="multipart/form-data">
+              <label class="drop-zone" id="drop-zone" for="file">
+                <input id="file" name="file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+                <span>
+                  <span class="upload-symbol">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                  </span>
+                  <span class="drop-title">Drop your document here</span>
+                  <span class="drop-copy">or <span class="browse-link">browse files</span></span>
+                  <span class="drop-copy">PDF or DOCX · up to 20 MB</span>
+                  <span id="selected-file" class="selected-file" aria-live="polite"></span>
+                </span>
+              </label>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="document_type">Document type</label>
+                  <select id="document_type" name="document_type">
+                    <option value="report">Report</option>
+                    <option value="project_report">Project report</option>
+                    <option value="research_paper">Research paper</option>
+                  </select>
+                  <p class="field-hint">Research papers also include numbered citation checks.</p>
+                </div>
+                <div class="field">
+                  <label for="forbidden_terms">Terms to flag <span style="font-weight:400;color:#98a19b">(optional)</span></label>
+                  <input id="forbidden_terms" name="forbidden_terms" type="text" placeholder="Old project name, placeholder title">
+                  <p class="field-hint">Separate each word or phrase with a comma.</p>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <span class="privacy-inline"><span aria-hidden="true">◈</span> Read-only · Original download stays unchanged</span>
+                <button class="primary-button" id="submit-button" type="submit">
+                  <span id="submit-label">Run document audit</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="card tips-card" id="checks">
+            <p class="eyebrow">A closer look</p>
+            <h2>What WordSafe reviews</h2>
+            <div class="tip"><span class="tip-icon">01</span><span><strong>Contents &amp; headings</strong><p>Find unmatched entries and heading-number gaps.</p></span></div>
+            <div class="tip"><span class="tip-icon">02</span><span><strong>Pages &amp; numbering</strong><p>Compare printed page labels and spot sequence breaks.</p></span></div>
+            <div class="tip"><span class="tip-icon">03</span><span><strong>Figures &amp; citations</strong><p>Look for missing, repeated, or uncited references.</p></span></div>
+            <div class="tip"><span class="tip-icon">04</span><span><strong>Word structure</strong><p>Inspect fields, sections, styles, and numbering metadata.</p></span></div>
+            <div class="limits-note">Text-based PDFs and DOCX files are supported. Scanned PDFs and some page checks need extra processing and may be unavailable.</div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const fileInput = document.querySelector("#file");
+    const dropZone = document.querySelector("#drop-zone");
+    const selectedFile = document.querySelector("#selected-file");
+    const submitButton = document.querySelector("#submit-button");
+    const submitLabel = document.querySelector("#submit-label");
+
+    function showFile(file) {
+      if (!file) {
+        selectedFile.textContent = "";
+        return;
+      }
+      const validExtension = /\.(pdf|docx)$/i.test(file.name);
+      if (!validExtension) {
+        selectedFile.textContent = "Choose a PDF or DOCX file.";
+        selectedFile.style.color = "var(--red)";
+      } else if (file.size > 20 * 1024 * 1024) {
+        selectedFile.textContent = "This file is over the 20 MB limit.";
+        selectedFile.style.color = "var(--red)";
+      } else {
+        selectedFile.textContent = `${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+        selectedFile.style.color = "var(--green-dark)";
+      }
+    }
+
+    fileInput.addEventListener("change", () => showFile(fileInput.files[0]));
+    ["dragenter", "dragover"].forEach((eventName) => {
+      dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.add("dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((eventName) => {
+      dropZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        dropZone.classList.remove("dragging");
+      });
+    });
+    dropZone.addEventListener("drop", (event) => {
+      const files = event.dataTransfer.files;
+      if (files.length) {
+        fileInput.files = files;
+        showFile(files[0]);
+      }
+    });
+    document.querySelector("#audit-form").addEventListener("submit", (event) => {
+      const file = fileInput.files[0];
+      if (!file || !/\.(pdf|docx)$/i.test(file.name) || file.size > 20 * 1024 * 1024) {
+        event.preventDefault();
+        showFile(file);
+        return;
+      }
+      submitButton.disabled = true;
+      submitLabel.textContent = "Inspecting document…";
+    });
+  </script>
+</body>
+</html>

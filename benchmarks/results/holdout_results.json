@@ -1,0 +1,1174 @@
+{
+  "aggregates": {
+    "holdout": {
+      "documents": 8,
+      "integrity_failures": 0,
+      "macro": {
+        "checks_with_defined_metrics": 0,
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "median_total_seconds": 0.023243,
+      "micro": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "per_check": {
+        "C1": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 6,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 6
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C2": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 4,
+              "unavailable": 2
+            },
+            "fraction": 0.6666666666666666,
+            "fully_evaluated_documents": 4
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C3": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 4,
+              "unavailable": 2
+            },
+            "fraction": 0.6666666666666666,
+            "fully_evaluated_documents": 4
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C4": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 6,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 6
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C5": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 6,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 6
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C6": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 6,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 6
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C7": {
+          "coverage": {
+            "applicable_documents": 6,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 6,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 6
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "C8": {
+          "coverage": {
+            "applicable_documents": 2,
+            "execution_status_counts": {
+              "failed": 0,
+              "findings": 0,
+              "not_applicable": 0,
+              "partial": 0,
+              "passed": 2,
+              "unavailable": 0
+            },
+            "fraction": 1.0,
+            "fully_evaluated_documents": 2
+          },
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        }
+      }
+    }
+  },
+  "benchmark_kind": "synthetic_only",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pymupdf": [
+      "1.28.2",
+      "1.28.2",
+      null
+    ],
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_docx": "1.2.0"
+  },
+  "holdout_frozen": true,
+  "results": [
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 parsed contents entries with 4 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 resolvable contents entries against printed labels on mapped heading pages out of 4 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 5,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked sequence transitions among 5 extracted printed-page labels across 5 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 3 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 26,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 26 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 3 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "scope": "Inspects OOXML fields, section records, and structural warnings when available.",
+          "status": "not_applicable",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "project-05",
+      "document_type": "project_report",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "not_applicable",
+          "expected_status": "not_applicable",
+          "scoreable": false
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "pdf",
+      "integrity": {
+        "sha256_after": "ab840b67d06ee96523bf8169500fcdaabee75018d627fb2ff1717ed8dbeca7fa",
+        "sha256_before": "ab840b67d06ee96523bf8169500fcdaabee75018d627fb2ff1717ed8dbeca7fa",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 5,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.005764,
+        "extraction": 0.017361,
+        "total": 0.023243
+      },
+      "tracemalloc_peak_bytes": 193968
+    },
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 parsed contents entries with 4 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 resolvable contents entries against printed labels on mapped heading pages out of 4 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 5,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked sequence transitions among 5 extracted printed-page labels across 5 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 3 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 26,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 26 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 3 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "scope": "Inspects OOXML fields, section records, and structural warnings when available.",
+          "status": "not_applicable",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "ieee-like-04",
+      "document_type": "research_paper",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "not_applicable",
+          "expected_status": "not_applicable",
+          "scoreable": false
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "pdf",
+      "integrity": {
+        "sha256_after": "d53ad10fa5219e298e1aae23959d007788f92f26d52476295e1e56d58a9bacd8",
+        "sha256_before": "d53ad10fa5219e298e1aae23959d007788f92f26d52476295e1e56d58a9bacd8",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 5,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.004543,
+        "extraction": 0.011919,
+        "total": 0.016552
+      },
+      "tracemalloc_peak_bytes": 45379
+    },
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 parsed contents entries with 4 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 resolvable contents entries against printed labels on mapped heading pages out of 4 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 5,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked sequence transitions among 5 extracted printed-page labels across 5 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 3 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 26,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 26 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 4,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 3 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "scope": "Inspects OOXML fields, section records, and structural warnings when available.",
+          "status": "not_applicable",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "research-04",
+      "document_type": "research_paper",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "not_applicable",
+          "expected_status": "not_applicable",
+          "scoreable": false
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "pdf",
+      "integrity": {
+        "sha256_after": "9249175d3c9765ead2fdeda181fc4beb17a6c06fb0df8ec4ad8b7cf83f807004",
+        "sha256_before": "9249175d3c9765ead2fdeda181fc4beb17a6c06fb0df8ec4ad8b7cf83f807004",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 5,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.004954,
+        "extraction": 0.011534,
+        "total": 0.016603
+      },
+      "tracemalloc_peak_bytes": 43066
+    },
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 parsed contents entries with 4 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Printed page numbers could not be extracted.",
+          "scope": "Compared 0 resolvable contents entries against printed labels on mapped heading pages out of 4 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "unavailable",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "No printed page numbers could be extracted.",
+          "scope": "Checked sequence transitions among 0 extracted printed-page labels across 2 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "unavailable",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 3 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 16,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 16 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 2 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 2,
+          "issues": [],
+          "reason": "",
+          "scope": "Inspected 0 field records, 2 section records, 0 package warnings, 164 styles, and 9 numbering definitions; cached fields are not recalculated.",
+          "status": "passed",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "thesis-03",
+      "document_type": "thesis",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "unavailable",
+          "scoreable": false
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "unavailable",
+          "scoreable": false
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "docx",
+      "integrity": {
+        "sha256_after": "b78ca2713b84d6352302a24ff503bda823b2d56bd0434e9e0d0a9245e4d9fde9",
+        "sha256_before": "b78ca2713b84d6352302a24ff503bda823b2d56bd0434e9e0d0a9245e4d9fde9",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 2,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.005618,
+        "extraction": 10.489735,
+        "total": 10.495605
+      },
+      "tracemalloc_peak_bytes": 3866071
+    },
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 4 parsed contents entries with 4 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Printed page numbers could not be extracted.",
+          "scope": "Compared 0 resolvable contents entries against printed labels on mapped heading pages out of 4 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "unavailable",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "No printed page numbers could be extracted.",
+          "scope": "Checked sequence transitions among 0 extracted printed-page labels across 2 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "unavailable",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 3 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 16,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 16 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 3,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 2 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 2,
+          "issues": [],
+          "reason": "",
+          "scope": "Inspected 0 field records, 2 section records, 0 package warnings, 164 styles, and 9 numbering definitions; cached fields are not recalculated.",
+          "status": "passed",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "docx-04",
+      "document_type": "report",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "unavailable",
+          "scoreable": false
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "unavailable",
+          "scoreable": false
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "docx",
+      "integrity": {
+        "sha256_after": "b78ca2713b84d6352302a24ff503bda823b2d56bd0434e9e0d0a9245e4d9fde9",
+        "sha256_before": "b78ca2713b84d6352302a24ff503bda823b2d56bd0434e9e0d0a9245e4d9fde9",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 2,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.006483,
+        "extraction": 7.5163,
+        "total": 7.523099
+      },
+      "tracemalloc_peak_bytes": 3811996
+    },
+    {
+      "annotation_status": "synthetic_valid",
+      "checks": {
+        "C1": {
+          "evaluated_count": 12,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 6 parsed contents entries with 6 recognized headings up to contents depth 1; unparsed entries and unrecognized headings are outside this comparison.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C2": {
+          "evaluated_count": 6,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 6 resolvable contents entries against printed labels on mapped heading pages out of 6 parsed entries; entries without a matching heading or printed label are unresolved.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C3": {
+          "evaluated_count": 8,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked sequence transitions among 8 extracted printed-page labels across 8 rendered pages; only recognized Roman and Arabic labels participate, and section resets may need manual review.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C4": {
+          "evaluated_count": 1,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 1 extracted text captions with 0 parsed figure/table-list entries and scanned extracted body text for numbered Figure/Table references; image-only labels are not evaluated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C5": {
+          "evaluated_count": 5,
+          "issues": [],
+          "reason": "",
+          "scope": "Checked numbering order for 5 recognized numbered headings; unrecognized headings and ordinary list items are excluded.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C6": {
+          "evaluated_count": 44,
+          "issues": [],
+          "reason": "",
+          "scope": "Scanned 44 extracted text blocks for built-in placeholder patterns and 0 user-supplied forbidden terms; scanned/image-only text is unavailable.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C7": {
+          "evaluated_count": 6,
+          "issues": [],
+          "reason": "",
+          "scope": "Compared 5 parsed numeric citation blocks with 1 parsed numbered bibliography entries; author-date citations and source authenticity are not validated.",
+          "status": "passed",
+          "unresolved_count": 0
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "DOCX package checks do not apply to PDF files.",
+          "scope": "Inspects OOXML fields, section records, and structural warnings when available.",
+          "status": "not_applicable",
+          "unresolved_count": 0
+        }
+      },
+      "document_id": "adversarial-04",
+      "document_type": "project_report",
+      "expected_checks": {
+        "C1": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C2": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C3": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C4": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C5": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C6": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C7": {
+          "applicability": "applicable",
+          "expected_status": "passed",
+          "scoreable": true
+        },
+        "C8": {
+          "applicability": "not_applicable",
+          "expected_status": "not_applicable",
+          "scoreable": false
+        }
+      },
+      "extraction_error": null,
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "pdf",
+      "integrity": {
+        "sha256_after": "1bceb853d9a9d572d7306b65a5e3f79cdbb7581f8adf8045082a102b72be258f",
+        "sha256_before": "1bceb853d9a9d572d7306b65a5e3f79cdbb7581f8adf8045082a102b72be258f",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": 8,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.014096,
+        "extraction": 0.031342,
+        "total": 0.045584
+      },
+      "tracemalloc_peak_bytes": 61441
+    },
+    {
+      "annotation_status": "synthetic_injected",
+      "checks": {
+        "C1": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C2": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C3": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C4": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C5": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C6": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C7": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        }
+      },
+      "document_id": "adversarial-05",
+      "document_type": "other",
+      "expected_checks": {},
+      "extraction_error": "This PDF contains no extractable text. Scanned PDFs are not supported yet.",
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "pdf",
+      "integrity": {
+        "sha256_after": "6bcb8e4600f3ccc9858802e95f5a3eb4c941884519afd5eedc0ab71c1004e702",
+        "sha256_before": "6bcb8e4600f3ccc9858802e95f5a3eb4c941884519afd5eedc0ab71c1004e702",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": null,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.0,
+        "extraction": 0.002924,
+        "total": 0.002995
+      },
+      "tracemalloc_peak_bytes": 9624
+    },
+    {
+      "annotation_status": "synthetic_injected",
+      "checks": {
+        "C1": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C2": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C3": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C4": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C5": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C6": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C7": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        },
+        "C8": {
+          "evaluated_count": 0,
+          "issues": [],
+          "reason": "Extraction failed: This file is not a valid DOCX package.",
+          "scope": "No validation executed because extraction was unavailable.",
+          "status": "unavailable",
+          "unresolved_count": 1
+        }
+      },
+      "document_id": "adversarial-06",
+      "document_type": "other",
+      "expected_checks": {},
+      "extraction_error": "This file is not a valid DOCX package.",
+      "false_negatives": [],
+      "false_positives": [],
+      "file_format": "docx",
+      "integrity": {
+        "sha256_after": "ba47c68e5f3d45ad20ac9ba83478aa8390b9853d653e6419a8004f0afbadfeff",
+        "sha256_before": "ba47c68e5f3d45ad20ac9ba83478aa8390b9853d653e6419a8004f0afbadfeff",
+        "unchanged": true
+      },
+      "matches": [],
+      "page_count": null,
+      "split": "holdout",
+      "timing_seconds": {
+        "audit": 0.0,
+        "extraction": 0.000345,
+        "total": 0.000412
+      },
+      "tracemalloc_peak_bytes": 10534
+    }
+  ],
+  "schema_version": "1.0"
+}

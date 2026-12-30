@@ -1,0 +1,11 @@
+{
+  "annotation_source": "fixture_generator_spec",
+  "annotation_status": "synthetic_injected",
+  "annotation_version": "1.0",
+  "checks": [],
+  "document_id": "adversarial-06",
+  "expected_outcome": "extraction_unavailable",
+  "human_reviewed": false,
+  "split": "holdout",
+  "valid_structures": []
+}

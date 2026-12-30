@@ -1,0 +1,92 @@
+{
+  "annotation_source": "fixture_generator_spec",
+  "annotation_status": "synthetic_injected",
+  "annotation_version": "1.0",
+  "checks": [
+    {
+      "applicability": "applicable",
+      "check_id": "C1",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C2",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C3",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C4",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C5",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C6",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C7",
+      "expected_status": "findings",
+      "findings": [
+        {
+          "annotation_confidence": "high",
+          "check_id": "C7",
+          "description": "A numeric citation without a bibliography entry is reported.",
+          "evidence_quote": "[2]",
+          "expected_behavior": "A numeric citation without a bibliography entry is reported.",
+          "finding_id": "research-02-c7-citation_without_reference",
+          "human_confirmation_required": false,
+          "location": {
+            "block_id": null,
+            "pdf_page": 2,
+            "printed_page": "1"
+          },
+          "machine_confidence": "high",
+          "observed_status": "confirmed",
+          "rule_id": "c7.citation_without_reference",
+          "severity": "error"
+        }
+      ],
+      "scoreable": true
+    },
+    {
+      "applicability": "not_applicable",
+      "check_id": "C8",
+      "expected_status": "not_applicable",
+      "findings": [],
+      "scoreable": false
+    }
+  ],
+  "document_id": "research-02",
+  "expected_outcome": "audit_available",
+  "human_reviewed": false,
+  "split": "development",
+  "valid_structures": [
+    "The front-matter Roman-to-Arabic transition is intentional.",
+    "Numeric lists and decimal prose are not headings.",
+    "Figure 1 has a matching caption and body reference.",
+    "Citation [1] has a matching numbered bibliography entry."
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "annotation_status": "unannotated_exploratory",
+  "application_revision": "pre-publication local worktree (before commit)",
+  "benchmark_kind": "exploratory_real_document_audit",
+  "documents": [
+    {
+      "bytes": 707663,
+      "case_id": "arxiv-2612.42208",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "partial",
+        "C4": "findings",
+        "C5": "not_applicable",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 1164,
+        "captions": 7,
+        "contents_entries": 0,
+        "recognized_headings": 1,
+        "references": 0,
+        "sections": 3
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.42208.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C3:c3.possible_page_number_reset:potential": 2,
+        "C3:c3.skipped_page_number:potential": 2,
+        "C4:c4.duplicate_figure_caption:confirmed": 2
+      },
+      "license_or_permission_status": "arXiv page lists non-exclusive distribution license; no broader redistribution permission verified.",
+      "pages": 10,
+      "sha256": "d4dd9e81f9a90470e2957225b734b65393eb6594acb756b189cf0ad9e7be3f75",
+      "source_url": "https://arxiv.org/pdf/2612.42208",
+      "timing_seconds": {
+        "audit": 0.0042,
+        "extraction": 0.166
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 2055187,
+      "case_id": "arxiv-2612.42703",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "partial",
+        "C2": "partial",
+        "C3": "partial",
+        "C4": "not_applicable",
+        "C5": "unavailable",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 5953,
+        "captions": 0,
+        "contents_entries": 46,
+        "recognized_headings": 0,
+        "references": 0,
+        "sections": 2
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.42703.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C3:c3.possible_page_number_reset:potential": 1
+      },
+      "license_or_permission_status": "arXiv page lists CC BY 4.0.",
+      "pages": 73,
+      "sha256": "987ce4e88c9d71b9a06ed82c3ccefd732aa9727de264597ab8a800720d394a49",
+      "source_url": "https://arxiv.org/pdf/2612.42703",
+      "timing_seconds": {
+        "audit": 0.0361,
+        "extraction": 0.8591
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 398108,
+      "case_id": "arxiv-2612.45368",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "partial",
+        "C4": "not_applicable",
+        "C5": "not_applicable",
+        "C6": "passed",
+        "C7": "findings",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 1393,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 1,
+        "references": 35,
+        "sections": 2
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.45368.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C7:c7.reference_without_citation:confirmed": 2
+      },
+      "license_or_permission_status": "arXiv page lists CC BY 4.0.",
+      "pages": 11,
+      "sha256": "1d5a917385abfc845a0f10ec94fcd089520cdf29cdc935c8b5c0ee5db825f88c",
+      "source_url": "https://arxiv.org/pdf/2612.45368",
+      "timing_seconds": {
+        "audit": 0.0066,
+        "extraction": 0.1488
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 567699,
+      "case_id": "arxiv-2612.44189",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "passed",
+        "C4": "not_applicable",
+        "C5": "not_applicable",
+        "C6": "passed",
+        "C7": "passed",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 2892,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 1,
+        "references": 39,
+        "sections": 2
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.44189.pdf",
+      "format": "pdf",
+      "issue_signatures": {},
+      "license_or_permission_status": "arXiv page lists non-exclusive distribution license; no broader redistribution permission verified.",
+      "pages": 51,
+      "sha256": "af666e8790659b8c9629a714f2e351812b55f2e5c7a6e68b9c5e74cd3e9ec13c",
+      "source_url": "https://arxiv.org/pdf/2612.44189",
+      "timing_seconds": {
+        "audit": 0.0191,
+        "extraction": 0.3376
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 305499,
+      "case_id": "arxiv-2612.43717",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "partial",
+        "C4": "not_applicable",
+        "C5": "passed",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 632,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 7,
+        "references": 8,
+        "sections": 3
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.43717.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C3:c3.possible_page_number_reset:potential": 1,
+        "C3:c3.skipped_page_number:potential": 1,
+        "C7:c7.citation_without_reference:confirmed": 1,
+        "C7:c7.reference_without_citation:confirmed": 2
+      },
+      "license_or_permission_status": "arXiv page lists non-exclusive distribution license; no broader redistribution permission verified.",
+      "pages": 10,
+      "sha256": "1668eda91a3a52994a1c527519ecd3f566e6a54b713066b3b0243310610ec709",
+      "source_url": "https://arxiv.org/pdf/2612.43717",
+      "timing_seconds": {
+        "audit": 0.0051,
+        "extraction": 0.0813
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 578042,
+      "case_id": "arxiv-2612.41815",
+      "category": "research paper PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "partial",
+        "C4": "findings",
+        "C5": "findings",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 2707,
+        "captions": 10,
+        "contents_entries": 0,
+        "recognized_headings": 22,
+        "references": 1,
+        "sections": 3
+      },
+      "document_type_option": "research_paper",
+      "filename": "arxiv-2612.41815.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C3:c3.possible_page_number_reset:potential": 2,
+        "C3:c3.skipped_page_number:potential": 3,
+        "C4:c4.duplicate_table_caption:confirmed": 1,
+        "C5:c5.duplicate_heading_number:confirmed": 8,
+        "C5:c5.heading_number_out_of_order:confirmed": 1,
+        "C5:c5.skipped_heading_number:confirmed": 3
+      },
+      "license_or_permission_status": "arXiv page lists CC BY 4.0.",
+      "pages": 25,
+      "sha256": "1dee84b510a5de4832a13e916f6d01137726b582af8c6674c50d315587df5a12",
+      "source_url": "https://arxiv.org/pdf/2612.41815",
+      "timing_seconds": {
+        "audit": 0.0105,
+        "extraction": 0.264
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 1188605,
+      "case_id": "york-project-reports-guide",
+      "category": "project-report writing guide PDF",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "passed",
+        "C4": "not_applicable",
+        "C5": "passed",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 1342,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 25,
+        "references": 56,
+        "sections": 7
+      },
+      "document_type_option": "project_report",
+      "filename": "york-project-reports.pdf",
+      "format": "pdf",
+      "issue_signatures": {},
+      "license_or_permission_status": "PDF shows University of York copyright notice; reuse terms not verified.",
+      "pages": 31,
+      "sha256": "bec57b149378c7cc398579474405f680127db686e17bfd7384237586eaf6f468",
+      "source_url": "https://www-users.york.ac.uk/~dajp1/Project%20Reports.pdf",
+      "timing_seconds": {
+        "audit": 0.0098,
+        "extraction": 0.1629
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 5294429,
+      "case_id": "stanford-dissertation",
+      "category": "PhD dissertation PDF",
+      "check_statuses": {
+        "C1": "findings",
+        "C2": "partial",
+        "C3": "partial",
+        "C4": "findings",
+        "C5": "passed",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 6965,
+        "captions": 95,
+        "contents_entries": 72,
+        "recognized_headings": 8,
+        "references": 0,
+        "sections": 12
+      },
+      "document_type_option": "report",
+      "filename": "stanford-jwg-thesis.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C1:c1.duplicate_toc_entry:confirmed": 2,
+        "C1:c1.heading_missing_from_toc:confirmed": 1,
+        "C1:c1.toc_entry_without_heading:confirmed": 63,
+        "C1:c1.toc_heading_number_mismatch:confirmed": 2,
+        "C2:c2.toc_page_mismatch:confirmed": 2,
+        "C3:c3.missing_intermediate_page_number:confirmed": 1,
+        "C3:c3.possible_page_number_reset:potential": 1,
+        "C3:c3.skipped_page_number:potential": 1,
+        "C4:c4.duplicate_figure_caption:confirmed": 15,
+        "C4:c4.duplicate_table_caption:confirmed": 1,
+        "C4:c4.skipped_figure_caption:confirmed": 2
+      },
+      "license_or_permission_status": "No reuse license verified during intake.",
+      "pages": 198,
+      "sha256": "ffda9c9ed327853cc9c71395a16e806243540f9c1c6a5c1e619fb9733e00a1f7",
+      "source_url": "https://web.stanford.edu/group/moler/theses/JWGThesis.pdf",
+      "timing_seconds": {
+        "audit": 0.057,
+        "extraction": 1.2124
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 51697,
+      "case_id": "iitk-thesis-guidelines",
+      "category": "institutional thesis guideline PDF",
+      "check_statuses": {
+        "C1": "partial",
+        "C2": "partial",
+        "C3": "passed",
+        "C4": "not_applicable",
+        "C5": "unavailable",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 356,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 0,
+        "references": 0,
+        "sections": 2
+      },
+      "document_type_option": "report",
+      "filename": "iitk-thesis-guidelines.pdf",
+      "format": "pdf",
+      "issue_signatures": {},
+      "license_or_permission_status": "No reuse license verified during intake.",
+      "pages": 14,
+      "sha256": "1c576e006deef1b57868a6cda525f197f0bd2d235141495fb1ac892c6e82fca2",
+      "source_url": "https://iitk.ac.in/doaa/data/GUIDELINE_THESIS.pdf",
+      "timing_seconds": {
+        "audit": 0.0022,
+        "extraction": 0.0413
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 166058,
+      "case_id": "overleaf-thesis-template",
+      "category": "LaTeX thesis-template PDF",
+      "check_statuses": {
+        "C1": "findings",
+        "C2": "partial",
+        "C3": "partial",
+        "C4": "findings",
+        "C5": "passed",
+        "C6": "findings",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 199,
+        "captions": 0,
+        "contents_entries": 3,
+        "recognized_headings": 3,
+        "references": 0,
+        "sections": 9
+      },
+      "document_type_option": "report",
+      "filename": "overleaf-basic-thesis-template.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C1:c1.heading_missing_from_toc:confirmed": 3,
+        "C1:c1.toc_entry_without_heading:confirmed": 3,
+        "C3:c3.missing_intermediate_page_number:confirmed": 2,
+        "C4:c4.list_entry_without_table_caption:potential": 4,
+        "C6:c6.placeholder_text:confirmed": 4
+      },
+      "license_or_permission_status": "Overleaf listing says 'Other (as stated in the work)'; terms remain unclear.",
+      "pages": 17,
+      "sha256": "7a746856d1d0731cf7bc516cb53f8bcc6a60c6075c3d50607973f6f24adca858",
+      "source_url": "https://www.overleaf.com/latex/templates/basic-thesis-template/vgdcycsmrrgc.pdf",
+      "timing_seconds": {
+        "audit": 0.0042,
+        "extraction": 0.0255
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 12041913,
+      "case_id": "aalborg-masters-thesis",
+      "category": "master's thesis PDF",
+      "check_statuses": {
+        "C1": "partial",
+        "C2": "partial",
+        "C3": "partial",
+        "C4": "not_applicable",
+        "C5": "unavailable",
+        "C6": "passed",
+        "C7": "partial",
+        "C8": "not_applicable"
+      },
+      "counts": {
+        "blocks": 5181,
+        "captions": 0,
+        "contents_entries": 60,
+        "recognized_headings": 0,
+        "references": 0,
+        "sections": 3
+      },
+      "document_type_option": "report",
+      "filename": "aalborg-educational-platform-thesis.pdf",
+      "format": "pdf",
+      "issue_signatures": {
+        "C3:c3.missing_intermediate_page_number:potential": 4,
+        "C3:c3.possible_page_number_reset:potential": 5,
+        "C3:c3.skipped_page_number:potential": 6
+      },
+      "license_or_permission_status": "No reuse license verified during intake.",
+      "pages": 118,
+      "sha256": "36a8f68ad1536e359f41cad23d913cf495cf51a8d0819637be5b58a447e48c2d",
+      "source_url": "https://baerentsen.space/pdf/Designing-an-advanced-educational-platform-using-co-creation-and-gamification.pdf",
+      "timing_seconds": {
+        "audit": 0.0491,
+        "extraction": 2.7966
+      },
+      "unchanged_after_audit": true
+    },
+    {
+      "bytes": 17844,
+      "case_id": "arsclassica-user-manual-docx",
+      "category": "DOCX user manual with LaTeX source examples",
+      "check_statuses": {
+        "C1": "not_applicable",
+        "C2": "not_applicable",
+        "C3": "unavailable",
+        "C4": "not_applicable",
+        "C5": "unavailable",
+        "C6": "findings",
+        "C7": "partial",
+        "C8": "passed"
+      },
+      "counts": {
+        "blocks": 77,
+        "captions": 0,
+        "contents_entries": 0,
+        "recognized_headings": 0,
+        "references": 0,
+        "sections": 1
+      },
+      "document_type_option": "project_report",
+      "filename": "ArsClassica_thesis_template.docx",
+      "format": "docx",
+      "issue_signatures": {
+        "C6:c6.placeholder_text:confirmed": 4
+      },
+      "license_or_permission_status": "Document states copyright 2012; reuse permission not verified. Contains third-party artwork attribution.",
+      "pages": 9,
+      "sha256": "837dcfaeb26e0cf021a025d4e213a44ba7c0794e1a40e1c62b1a8e58236ba471",
+      "source_url": null,
+      "timing_seconds": {
+        "audit": 0.0007,
+        "extraction": 6.1463
+      },
+      "unchanged_after_audit": true
+    }
+  ],
+  "environment": {
+    "external_document_processing_service_used": false,
+    "libreoffice": "26.8.4.1 (session PATH)",
+    "platform": "Windows",
+    "python": "3.11"
+  },
+  "holdout": false,
+  "interpretation": "Audit outputs are exploratory machine observations, not verified defects. No labels were derived from these results; no accuracy metric is defined. Several sources have unverified reuse rights and are not stored in the repository.",
+  "phase": "1.5",
+  "run_date": "2026-12-30",
+  "schema_version": "1.0",
+  "scored": false,
+  "summary": {
+    "all_sources_unchanged": true,
+    "documents": 12,
+    "docx_files": 1,
+    "f1": null,
+    "pages_including_rendered_docx": 567,
+    "pdf_files": 11,
+    "precision": null,
+    "recall": null
+  }
+}

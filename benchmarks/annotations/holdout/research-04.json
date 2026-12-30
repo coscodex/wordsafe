@@ -1,0 +1,73 @@
+{
+  "annotation_source": "fixture_generator_spec",
+  "annotation_status": "synthetic_valid",
+  "annotation_version": "1.0",
+  "checks": [
+    {
+      "applicability": "applicable",
+      "check_id": "C1",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C2",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C3",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C4",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C5",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C6",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "applicable",
+      "check_id": "C7",
+      "expected_status": "passed",
+      "findings": [],
+      "scoreable": true
+    },
+    {
+      "applicability": "not_applicable",
+      "check_id": "C8",
+      "expected_status": "not_applicable",
+      "findings": [],
+      "scoreable": false
+    }
+  ],
+  "document_id": "research-04",
+  "expected_outcome": "audit_available",
+  "human_reviewed": false,
+  "split": "holdout",
+  "valid_structures": [
+    "The front-matter Roman-to-Arabic transition is intentional.",
+    "Numeric lists and decimal prose are not headings.",
+    "Figure 1 has a matching caption and body reference.",
+    "Citation [1] has a matching numbered bibliography entry."
+  ]
+}
