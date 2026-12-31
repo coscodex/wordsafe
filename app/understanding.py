@@ -211,6 +211,27 @@ def _section_marker(block, current_kind: str, median_font_size: float) -> tuple[
     return None
 
 
+def _is_wrapped_reference(block, blocks) -> bool:
+    """True for a sentence ending such as "... shown in / Fig. 1." that wrapped.
+
+    Such a line is only a label and a full stop, and sits directly under an
+    unfinished line in the same column.
+    """
+    text = visible_text(block.text).strip()
+    match = CAPTION.match(text)
+    if not match or match.group(3) or not text.endswith(".") or block.bbox is None:
+        return False
+    x0, y0, x1, y1 = block.bbox
+    for other in blocks:
+        if other is block or other.page != block.page or other.bbox is None:
+            continue
+        left, _, right, bottom = other.bbox
+        same_column = min(x1, right) > max(x0, left)
+        if same_column and abs(y0 - bottom) <= (y1 - y0) * 0.6:
+            return not visible_text(other.text).strip().endswith((".", "!", "?", ":"))
+    return False
+
+
 def _segment_document(document: Document) -> None:
     if not document.blocks:
         document.sections = []
@@ -259,7 +280,9 @@ def _segment_document(document: Document) -> None:
             elif kind in {"body", "appendix"}:
                 if _is_heading(block, median_font):
                     block.role = "heading"
-                elif CAPTION.match(visible_text(block.text)):
+                elif CAPTION.match(visible_text(block.text)) and not _is_wrapped_reference(
+                    block, document.blocks
+                ):
                     block.role = "caption"
                 else:
                     block.role = "body"
