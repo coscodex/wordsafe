@@ -14,6 +14,7 @@ These limitations reflect the implementation and local verification recorded in 
 ## Rule coverage
 
 - TOC checks compare parsed entries with recognized headings. The maximum depth present in the TOC bounds which document heading levels are required to appear there. Unusual TOC leaders, omitted page numbers, or nonstandard layout can yield partial coverage.
+- A short line such as `Fig. 1.` directly under an unfinished line in the same column is treated as a wrapped body reference, not a caption (merged in PR #3). A genuine caption that consists only of a label and a full stop and follows an unfinished line in the same column would be missed.
 - C4 can recognize textual captions and numbered references, but cannot reliably infer captions embedded in images or table graphics. A list entry that cannot be confidently tied to an extracted caption/body label is shown as a potential warning, not a confirmed error. A private local regression input exposed this uncertainty; its document-specific findings are intentionally not published here.
 - Numeric citation ranges and numeric bibliography entries are supported. Author-date patterns are marked partial and are not cross-validated. Unusual numeric styles may also be reported as partial. Citation existence does not establish that a source is authentic, relevant, or correctly attributed.
 - C8 inspects available DOCX package structure, fields, sections, styles, and numbering references. It does not recalculate Word fields, prove cached TOC freshness, or fully resolve bookmarks, cross-references, inherited section properties, or all style inheritance.
@@ -30,6 +31,7 @@ These limitations reflect the implementation and local verification recorded in 
 
 ## Validation, privacy, and future scope
 
+- The local real-report validation set (outside the repository) uses AI-made labels that are not human verified. Comparisons against it are agreement figures, not accuracy. As of 2026-12-31 only one development report has a completed comparison; author-date citation issues in that report are missed because C7 does not evaluate author-date styles.
 - Private local regression documents are excluded from the repository and are not representative accuracy benchmarks. There is no diverse, manually labeled holdout set, so precision, recall, and general false-positive rates are unknown.
 - No private-document timing or finding details are published as benchmark evidence.
 - The UI exposes issue identifiers, confidence, evidence, and per-check scope. Repeated issues sharing a rule are grouped while retaining each issue card and evidence location. It does not provide a document preview with click-to-highlight anchors or a downloadable audit report.

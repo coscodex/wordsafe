@@ -11,7 +11,7 @@ WordSafe is a local, read-only academic document auditor. Upload a text-based PD
 - Repeated findings grouped by rule while keeping each finding, evidence location, and issue ID.
 - Temporary local sessions, a read-only upload workflow, and byte-for-byte download of the uploaded original.
 
-The Phase 1.5 follow-up suite currently has **52 tests passing** with LibreOffice discoverable. The supplied real documents have been run as unannotated exploratory inputs; independent annotations and a fresh scoreable holdout are still missing, so no real-world accuracy claim is made. See [Phase 1.5 verification](docs/PHASE_1_5_VERIFICATION.md).
+Latest automated suite (2026-12-31): **71 passed, 3 skipped** without LibreOffice on `PATH` (the three skips need LibreOffice); **74 passed** with LibreOffice discoverable. A local real-report set with AI-made, not human-verified labels is being built; results against it are reported as agreement, not accuracy, and no real-world accuracy claim is made. See [Phase 1.5 verification](docs/PHASE_1_5_VERIFICATION.md).
 
 ## Checks
 
@@ -71,7 +71,7 @@ To enable DOCX rendering, install [LibreOffice](https://www.libreoffice.org/down
 ## Project status and roadmap
 
 - **Phase 1 — complete locally:** shared extraction/understanding, C1–C8 checks, evidence, coverage states, and regression tests.
-- **Phase 1.5 — in progress:** LibreOffice behavior is verified and supplied real documents have been screened locally in an unscored exploratory run. Independent annotations and a fresh, scoreable holdout are still missing.
+- **Phase 1.5 — in progress:** LibreOffice behavior is verified, supplied real documents were screened in an unscored exploratory run, and parser fixes from that run are merged (PRs #1 and #2). A wrapped figure/table reference fix is merged (PR #3). Local real-report labelling is under way (1 of 10 reports done, 3 partly done); labels are AI-made and still need human review, and a fresh human-reviewed holdout is still missing.
 - **Phase 2 — paused:** optional reference documents and a reviewable, versioned compliance profile are not implemented.
 - **Later phases:** broader research-quality checks, user-approved corrections, and an integrated editor. Not implemented.
 
