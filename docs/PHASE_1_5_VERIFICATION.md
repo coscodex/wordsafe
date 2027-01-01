@@ -86,6 +86,37 @@ $env:PATH = 'C:\Program Files\LibreOffice\program;' + $env:PATH
 Get-Command soffice
 ```
 
+## Follow-up verification — 2026-12-31
+
+### Code state
+
+- `main` is at `773b41f` (PRs #1, #2 and #3 merged; PR #3 is the caption fix, `25d6805`). The test results below were run on `25d6805`, whose files are identical to `773b41f`. Changes since the 2026-12-30 run: DOCX table-cell and content-control extraction, contents ending at an unnumbered Introduction, heading-number separator, wrapped DOI lines, Roman-letter words rejected as page labels, LibreOffice timeout handling, and wrapped figure/table references not treated as captions. See [IMPLEMENTATION_LOG.md](./IMPLEMENTATION_LOG.md).
+
+### Automated suite
+
+- Without LibreOffice on `PATH`: **71 passed, 3 skipped in 2.81s** (74 collected). Skips: `tests/test_extract.py` lines 129, 145 and 174, "LibreOffice is required to verify DOCX rendering."
+- With `C:\Program Files\LibreOffice\program` on the session `PATH` (`soffice.com` resolved): **74 passed in 55.68s**.
+- The wrapped-caption tests were confirmed to fail without the fix: with `_is_wrapped_reference` stubbed to return `False` in memory, both negative cases produced a caption.
+- The synthetic development benchmark was not rerun for this snapshot.
+
+### Local real-report agreement (development report R01)
+
+- Labels are AI-made and not human verified; figures below are agreement, not accuracy. R01 is a development report; holdout reports were not used.
+- Ran the same report through `49279ac` (before the caption fix) and `25d6805` (after). Source SHA-256 unchanged in both runs.
+
+| Check | Label | Before fix | After fix |
+|---|---|---|---|
+| C1, C2 | No contents section | not applicable — agree | not applicable — agree |
+| C3 | No confirmed page-label error | passed — agree | passed — agree |
+| C4 | Figure and table sequences complete | 2 extra duplicate-caption findings — disagree | passed; captions match the labelled sequence — agree |
+| C5 | Heading numbering continuous | passed — agree | passed — agree |
+| C6 | No leftover markers | passed — agree | passed — agree |
+| C7 | 2 author-date citations without a bibliography entry | partial, no finding — missed | partial, no finding — missed |
+| C8 | Not applicable to PDF | not applicable — agree | not applicable — agree |
+
+- Labelled findings matched: 0 of 2 in both runs (both are author-date citations, outside C7 scope). Extra findings: 2 before, 0 after. This is one report and does not measure general behaviour.
+- Remaining labelling: three reports partly done, six not started. A fresh, human-reviewed holdout is still required before any real-world accuracy claim.
+
 ## Verification gate
 
 Do not mark Phase 1.5 complete or “ready” until the benchmark inventory, frozen holdout protocol, actual results, failures, regression suite, and limitations are recorded. If licensed real documents or human-reviewed ground truth remain unavailable, report the exact blocker and classify readiness accordingly.
