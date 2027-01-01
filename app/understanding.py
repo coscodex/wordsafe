@@ -253,24 +253,56 @@ def _section_marker(block, current_kind: str, median_font_size: float) -> tuple[
 
 
 def _is_wrapped_reference(block, blocks) -> bool:
-    """True for a sentence ending such as "... shown in / Fig. 1." that wrapped.
+    """True for a wrapped in-text reference such as "... shown in / Fig. 1."
+    or a mid-paragraph line "... shown in / Table 3. Next sentence ...".
 
-    Such a line is only a label and a full stop, and sits directly under an
-    unfinished line in the same column.
+    Such a line sits directly under an unfinished body line in the same column
+    with tight paragraph line spacing.
     """
     text = visible_text(block.text).strip()
     match = CAPTION.match(text)
-    if not match or match.group(3) or not text.endswith(".") or block.bbox is None:
+    if not match or block.bbox is None:
         return False
     x0, y0, x1, y1 = block.bbox
+    line_height = max(y1 - y0, 1.0)
+    prev_block = None
+    next_block = None
     for other in blocks:
         if other is block or other.page != block.page or other.bbox is None:
             continue
-        left, _, right, bottom = other.bbox
-        same_column = min(x1, right) > max(x0, left)
-        if same_column and abs(y0 - bottom) <= (y1 - y0) * 0.6:
-            return not visible_text(other.text).strip().endswith((".", "!", "?", ":"))
-    return False
+        left, top, right, bottom = other.bbox
+        if min(x1, right) <= max(x0, left):
+            continue
+        if abs(y0 - bottom) <= line_height * 0.6:
+            prev_block = other
+        elif abs(top - y1) <= line_height * 0.6:
+            next_block = other
+    if prev_block is None:
+        return False
+    if visible_text(prev_block.text).strip().endswith((".", "!", "?", ":")):
+        return False
+    if not match.group(3) and text.endswith("."):
+        return True
+    if not match.group(3) or next_block is None:
+        return False
+    after_num = text[match.end(2):].lstrip()
+    if not after_num.startswith((".", ",", ";")):
+        return False
+    if block.bold or prev_block.bold or next_block.bold:
+        return False
+    if (
+        block.font_size is not None
+        and prev_block.font_size is not None
+        and abs(block.font_size - prev_block.font_size) > 0.5
+    ):
+        return False
+    if (
+        block.font_size is not None
+        and next_block.font_size is not None
+        and abs(block.font_size - next_block.font_size) > 0.5
+    ):
+        return False
+    return True
 
 
 def _same_visual_line(left: DocumentBlock, right: DocumentBlock) -> bool:
