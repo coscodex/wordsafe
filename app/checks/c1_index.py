@@ -33,19 +33,54 @@ def run(document: Document, options: AuditOptions) -> list[Issue]:
         heading for heading in headings
         if heading.level <= max_toc_depth
     ]
+    section_title_keys = {
+        _heading_key(section.title)
+        for section in document.sections
+        if section.kind in {"figure_list", "table_list", "abbreviation_list", "front_matter", "appendix"}
+        and section.title
+        and _heading_key(section.title) != "front matter"
+    }
     matched_heading_ids: set[str] = set()
-    seen_toc_keys: set[str] = set()
+    seen_toc_keys: set[tuple[str | None, str]] = set()
 
     for entry in document.toc_entries:
         key = _heading_key(entry.title)
+        if key in {"contents", "table of contents"}:
+            continue
         anchor = entry.block_ids[0] if entry.block_ids else None
-        exact = [heading for heading in checked_headings if _heading_key(heading.text) == key]
+        exact_numbered = [
+            heading for heading in checked_headings
+            if entry.number is not None
+            and heading.number == entry.number
+            and _heading_key(heading.text) == key
+        ]
         numbered = [
             heading for heading in checked_headings
             if entry.number is not None and heading.number == entry.number
         ]
-        candidates = exact or numbered
+        exact = [heading for heading in checked_headings if _heading_key(heading.text) == key]
+        candidates = (
+            exact_numbered or exact or numbered
+            if entry.number is not None
+            else exact
+        )
         if not candidates:
+            if entry.number is None and key in section_title_keys:
+                toc_key = (None, key)
+                if toc_key in seen_toc_keys:
+                    issues.append(
+                        issue(
+                            "C1",
+                            f"Table-of-contents entry '{entry.title}' is duplicated.",
+                            entry.title,
+                            document=document,
+                            block_id=anchor,
+                            rule_id="c1.duplicate_toc_entry",
+                            observed=entry.title,
+                        )
+                    )
+                seen_toc_keys.add(toc_key)
+                continue
             issues.append(
                 issue(
                     "C1",
@@ -61,7 +96,8 @@ def run(document: Document, options: AuditOptions) -> list[Issue]:
 
         heading = candidates[0]
         matched_heading_ids.add(_heading_identity(heading))
-        if key in seen_toc_keys:
+        toc_key = (entry.number, key)
+        if toc_key in seen_toc_keys:
             issues.append(
                 issue(
                     "C1",
@@ -73,7 +109,7 @@ def run(document: Document, options: AuditOptions) -> list[Issue]:
                     observed=entry.title,
                 )
             )
-        seen_toc_keys.add(key)
+        seen_toc_keys.add(toc_key)
         if entry.number != heading.number:
             issues.append(
                 issue(
