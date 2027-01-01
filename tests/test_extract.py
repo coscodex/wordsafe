@@ -234,3 +234,31 @@ def test_docx_render_failure_is_explicit_and_cleans_temporary_output(monkeypatch
 
     assert len(captured_output) == 1
     assert not captured_output[0].exists()
+
+
+def test_pdf_reading_order_keeps_left_label_before_right_text_with_subpoint_y_jitter(tmp_path):
+    import pymupdf as fitz
+    from app.checks import run_audit
+    from app.models import AuditOptions
+
+    path = tmp_path / "jitter_refs.pdf"
+    pdf = fitz.open()
+    page = pdf.new_page()
+    page.insert_text((72, 72), "1. Introduction", fontsize=12)
+    page.insert_text((72, 100), "Prior work [1, 2] describes this method.", fontsize=10)
+    page.insert_text((72, 140), "References", fontsize=12)
+    # Place reference text 0.2 pt higher than its left-hand number label on the same visual line
+    page.insert_text((95, 165.0), "A. Author. First synthetic study. 2024.", fontsize=9)
+    page.insert_text((72, 165.2), "1.", fontsize=9)
+    page.insert_text((95, 180.0), "B. Author. Second synthetic study. 2024.", fontsize=9)
+    page.insert_text((72, 180.2), "2.", fontsize=9)
+    pdf.save(path)
+    pdf.close()
+
+    document = extract_pdf(path)
+    assert [ref.number for ref in document.references] == [1, 2]
+    assert "First synthetic study" in document.references[0].text
+    assert "Second synthetic study" in document.references[1].text
+    report = run_audit(document, AuditOptions("research_paper"))
+    assert not [item for item in report.issues if item.check_id == "C7"]
+

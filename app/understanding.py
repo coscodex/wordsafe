@@ -41,12 +41,39 @@ SECTION_TITLES = {
     "contents": "contents",
     "table of contents": "contents",
     "list of figures": "figure_list",
+    "figures": "figure_list",
     "list of tables": "table_list",
+    "tables": "table_list",
     "list of abbreviations": "abbreviation_list",
+    "list of symbols": "abbreviation_list",
+    "list of symbols and abbreviations": "abbreviation_list",
+    "symbols and abbreviations": "abbreviation_list",
+    "abbreviations": "abbreviation_list",
+    "foreword": "front_matter",
+    "preface": "front_matter",
+    "acknowledgements": "front_matter",
+    "acknowledgments": "front_matter",
+    "abstract": "front_matter",
     "references": "bibliography",
     "bibliography": "bibliography",
     "works cited": "bibliography",
+    "appendix": "appendix",
+    "appendices": "appendix",
 }
+STYLED_SECTION_TITLES = {
+    "figures",
+    "tables",
+    "symbols and abbreviations",
+    "abbreviations",
+    "foreword",
+    "preface",
+    "acknowledgements",
+    "acknowledgments",
+    "abstract",
+    "appendix",
+    "appendices",
+}
+STANDALONE_HEADING_NUMBER = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s*$")
 
 
 def visible_text(text: str) -> str:
@@ -118,7 +145,14 @@ def _pdf_heading(block, median_font_size: float) -> bool:
 def _structurally_styled(block, median_font_size: float) -> bool:
     return (
         _heading_level_from_style(block.style) is not None
-        or block.bold
+        or (
+            block.bold
+            and (
+                block.font_size is None
+                or median_font_size <= 0
+                or block.font_size >= median_font_size * 0.96
+            )
+        )
         or bool(
             block.font_size is not None
             and median_font_size > 0
@@ -183,9 +217,16 @@ def _section_marker(block, current_kind: str, median_font_size: float) -> tuple[
         return "appendix", text
     if key in SECTION_TITLES:
         kind = SECTION_TITLES[key]
-        if kind == "bibliography" and current_kind in {
+        if kind in {"bibliography", "appendix"} and current_kind in {
             "contents", "figure_list", "table_list", "abbreviation_list"
         }:
+            return None
+        if kind == "front_matter" and current_kind in {"body", "bibliography", "appendix"}:
+            return None
+        if key in STYLED_SECTION_TITLES and not (
+            _structurally_styled(block, median_font_size)
+            or (block.bbox is None and block.font_size is None)
+        ):
             return None
         return kind, text
     if title in {"references", "bibliography", "works cited"}:
@@ -212,24 +253,129 @@ def _section_marker(block, current_kind: str, median_font_size: float) -> tuple[
 
 
 def _is_wrapped_reference(block, blocks) -> bool:
-    """True for a sentence ending such as "... shown in / Fig. 1." that wrapped.
+    """True for a wrapped in-text reference such as "... shown in / Fig. 1."
+    or a mid-paragraph line "... shown in / Table 3. Next sentence ...".
 
-    Such a line is only a label and a full stop, and sits directly under an
-    unfinished line in the same column.
+    Such a line sits directly under an unfinished body line in the same column
+    with tight paragraph line spacing.
     """
     text = visible_text(block.text).strip()
     match = CAPTION.match(text)
-    if not match or match.group(3) or not text.endswith(".") or block.bbox is None:
+    if not match or block.bbox is None:
         return False
     x0, y0, x1, y1 = block.bbox
+    line_height = max(y1 - y0, 1.0)
+    prev_block = None
+    next_block = None
     for other in blocks:
         if other is block or other.page != block.page or other.bbox is None:
             continue
-        left, _, right, bottom = other.bbox
-        same_column = min(x1, right) > max(x0, left)
-        if same_column and abs(y0 - bottom) <= (y1 - y0) * 0.6:
-            return not visible_text(other.text).strip().endswith((".", "!", "?", ":"))
-    return False
+        left, top, right, bottom = other.bbox
+        if min(x1, right) <= max(x0, left):
+            continue
+        if abs(y0 - bottom) <= line_height * 0.6:
+            prev_block = other
+        elif abs(top - y1) <= line_height * 0.6:
+            next_block = other
+    if prev_block is None:
+        return False
+    if visible_text(prev_block.text).strip().endswith((".", "!", "?", ":")):
+        return False
+    if not match.group(3) and text.endswith("."):
+        return True
+    if not match.group(3) or next_block is None:
+        return False
+    after_num = text[match.end(2):].lstrip()
+    if not after_num.startswith((".", ",", ";")):
+        return False
+    if block.bold or prev_block.bold or next_block.bold:
+        return False
+    if (
+        block.font_size is not None
+        and prev_block.font_size is not None
+        and abs(block.font_size - prev_block.font_size) > 0.5
+    ):
+        return False
+    if (
+        block.font_size is not None
+        and next_block.font_size is not None
+        and abs(block.font_size - next_block.font_size) > 0.5
+    ):
+        return False
+    return True
+
+
+def _same_visual_line(left: DocumentBlock, right: DocumentBlock) -> bool:
+    if left.page is None or left.page != right.page or left.bbox is None or right.bbox is None:
+        return False
+    _, y0_a, _, y1_a = left.bbox
+    _, y0_b, _, y1_b = right.bbox
+    overlap = min(y1_a, y1_b) - max(y0_a, y0_b)
+    min_height = min(max(y1_a - y0_a, 1.0), max(y1_b - y0_b, 1.0))
+    return overlap >= min_height * 0.4
+
+
+def _merge_split_pdf_headings(document: Document, median_font_size: float) -> None:
+    if not document.blocks:
+        return
+    blocks = document.blocks
+    merged: list[DocumentBlock] = []
+    skip: set[int] = set()
+    for index, block in enumerate(blocks):
+        if index in skip:
+            continue
+        if (
+            index + 1 < len(blocks)
+            and block.role != "running_header"
+            and block.bbox is not None
+            and _structurally_styled(block, median_font_size)
+        ):
+            num_match = STANDALONE_HEADING_NUMBER.fullmatch(visible_text(block.text).strip())
+            nxt = blocks[index + 1]
+            if (
+                num_match
+                and nxt.role != "running_header"
+                and _same_visual_line(block, nxt)
+                and _structurally_styled(nxt, median_font_size)
+                and nxt.bbox is not None
+                and block.bbox[2] - 2.0 <= nxt.bbox[0] <= block.bbox[2] + 80.0
+            ):
+                has_third_on_line = any(
+                    _same_visual_line(block, blocks[other])
+                    for other in range(index + 2, min(index + 5, len(blocks)))
+                )
+                combined_text = f"{visible_text(block.text).strip()} {visible_text(nxt.text).strip()}"
+                if not has_third_on_line and _parse_tabbed_entry(combined_text) is None:
+                    candidate = DocumentBlock(
+                        block_id=block.block_id,
+                        text=combined_text,
+                        role=block.role,
+                        style=block.style,
+                        page=block.page,
+                        printed_page=block.printed_page,
+                        bbox=(
+                            min(block.bbox[0], nxt.bbox[0]),
+                            min(block.bbox[1], nxt.bbox[1]),
+                            max(block.bbox[2], nxt.bbox[2]),
+                            max(block.bbox[3], nxt.bbox[3]),
+                        ),
+                        page_width=block.page_width,
+                        page_height=block.page_height,
+                        font_size=max(
+                            val for val in (block.font_size, nxt.font_size) if val is not None
+                        ) if (block.font_size is not None or nxt.font_size is not None) else None,
+                        bold=block.bold or nxt.bold,
+                        source_part=block.source_part,
+                        source_index=block.source_index,
+                        section_id=block.section_id,
+                    )
+                    if _pdf_heading(candidate, median_font_size):
+                        merged.append(candidate)
+                        skip.add(index + 1)
+                        continue
+        merged.append(block)
+    if skip:
+        document.blocks = merged
 
 
 def _segment_document(document: Document) -> None:
@@ -242,6 +388,7 @@ def _segment_document(document: Document) -> None:
         if block.page is not None and block.font_size is not None
     ]
     median_font = sorted(font_sizes)[len(font_sizes) // 2] if font_sizes else 0.0
+    _merge_split_pdf_headings(document, median_font)
     markers: list[tuple[int, str, str]] = [(0, "front_matter", "Front matter")]
     current_kind = "front_matter"
     for index, block in enumerate(document.blocks):
@@ -363,28 +510,32 @@ def _extract_entries(document: Document, kind: str) -> list[tuple[str, str, list
                     and block.bbox[0] >= block.page_width * 0.68
                     and _page_token(block.text)
                 ]
-                if not page_blocks:
+                if page_blocks:
+                    page_block = page_blocks[-1]
+                    content_blocks = [
+                        block for block in row
+                        if block.block_id != page_block.block_id
+                        and block.bbox and block.bbox[0] < page_block.bbox[0]
+                        and block.text.strip()
+                    ]
+                    if not content_blocks:
+                        continue
+                    title = " ".join(block.text.strip() for block in content_blocks)
+                    if normalize(title) in {"chapter contents", "page no", "fig no", "table no"}:
+                        continue
+                    found.append((title, _page_token(page_block.text) or "", [b.block_id for b in content_blocks + [page_block]]))
                     continue
-                page_block = page_blocks[-1]
-                content_blocks = [
-                    block for block in row
-                    if block.block_id != page_block.block_id
-                    and block.bbox and block.bbox[0] < page_block.bbox[0]
-                    and block.text.strip()
-                ]
-                if not content_blocks:
-                    continue
-                title = " ".join(block.text.strip() for block in content_blocks)
-                if normalize(title) in {"chapter contents", "page no", "fig no", "table no"}:
-                    continue
-                found.append((title, _page_token(page_block.text) or "", [b.block_id for b in content_blocks + [page_block]]))
+                joined = " ".join(block.text.strip() for block in row if block.text.strip())
+                parsed = _parse_tabbed_entry(joined)
+                if parsed:
+                    title, page_label = parsed
+                    if title and page_label:
+                        found.append((title, page_label, [b.block_id for b in row]))
             for block in document.blocks[section.start_block:section.end_block + 1]:
-                if block.page is not None and block.bbox is not None:
+                if block.page is None or block.bbox is None:
                     parsed = _parse_tabbed_entry(block.text)
-                    if parsed:
-                        title, page_label = parsed
-                        if title and page_label:
-                            found.append((title, page_label, [block.block_id]))
+                    if parsed and parsed[0] and parsed[1]:
+                        found.append((parsed[0], parsed[1], [block.block_id]))
         else:
             for block in document.blocks[section.start_block:section.end_block + 1]:
                 parsed = _parse_tabbed_entry(block.text)

@@ -61,9 +61,26 @@ def _page_label(blocks: list[DocumentBlock], width: float, height: float):
     return label, confidence, block.block_id
 
 
+def _sort_reading_lines(blocks: list[DocumentBlock], y_tolerance: float = 2.5) -> list[DocumentBlock]:
+    if not blocks:
+        return []
+    ordered_by_y = sorted(blocks, key=lambda block: (block.bbox[1], block.bbox[0]))
+    rows: list[list[DocumentBlock]] = []
+    for block in ordered_by_y:
+        if rows and abs(block.bbox[1] - rows[-1][0].bbox[1]) <= y_tolerance:
+            rows[-1].append(block)
+        else:
+            rows.append([block])
+    result: list[DocumentBlock] = []
+    for row in rows:
+        row.sort(key=lambda block: (block.bbox[0], block.bbox[1]))
+        result.extend(row)
+    return result
+
+
 def _reading_order(blocks: list[DocumentBlock], width: float) -> list[DocumentBlock]:
     if len(blocks) < 8:
-        return sorted(blocks, key=lambda block: (block.bbox[1], block.bbox[0]))
+        return _sort_reading_lines(blocks)
     splits = [width * ratio for ratio in (0.42, 0.46, 0.5, 0.54, 0.58)]
     best_split = None
     best_support = 0
@@ -90,11 +107,11 @@ def _reading_order(blocks: list[DocumentBlock], width: float) -> list[DocumentBl
             best_support = support
             best_split = split
     if best_split is None:
-        return sorted(blocks, key=lambda block: (block.bbox[1], block.bbox[0]))
+        return _sort_reading_lines(blocks)
 
     bands: list[list[DocumentBlock]] = [[]]
     anchors: list[DocumentBlock] = []
-    for block in sorted(blocks, key=lambda item: (item.bbox[1], item.bbox[0])):
+    for block in _sort_reading_lines(blocks):
         x0, _, x1, _ = block.bbox
         if x0 < best_split - width * 0.08 and x1 > best_split + width * 0.08:
             anchors.append(block)
@@ -103,16 +120,14 @@ def _reading_order(blocks: list[DocumentBlock], width: float) -> list[DocumentBl
             bands[-1].append(block)
     ordered = []
     for band_index, band in enumerate(bands):
-        left = [
+        left = _sort_reading_lines([
             block for block in band
             if block.bbox[0] < best_split
-        ]
-        right = [
+        ])
+        right = _sort_reading_lines([
             block for block in band
             if block.bbox[0] >= best_split
-        ]
-        left.sort(key=lambda item: (item.bbox[1], item.bbox[0]))
-        right.sort(key=lambda item: (item.bbox[1], item.bbox[0]))
+        ])
         ordered.extend(left + right)
         if band_index < len(anchors):
             ordered.append(anchors[band_index])
